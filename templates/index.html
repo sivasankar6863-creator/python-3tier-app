@@ -1,1 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Management</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
 
+<body>
+
+    <h1>Employee Management System</h1>
+
+    <h2>Add Employee</h2>
+
+    <form action="/add" method="POST">
+
+        <input type="text"
+               name="name"
+               placeholder="Employee Name"
+               required>
+
+        <input type="text"
+               name="role"
+               placeholder="Employee Role"
+               required>
+
+        <button type="submit">Add Employee</button>
+
+    </form>
+
+    <h2>Employee List</h2>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Role</th>
+            <th>Action</th>
+        </tr>
+
+        {% for employee in employees %}
+        <tr>
+            <td>{{ employee.id }}</td>
+            <td>{{ employee.name }}</td>
+            <td>{{ employee.role }}</td>
+
+            <td>
+                <form action="/delete/{{ employee.id }}"
+                      method="POST">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>
